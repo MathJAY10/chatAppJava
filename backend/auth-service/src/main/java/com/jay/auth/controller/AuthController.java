@@ -1,8 +1,11 @@
 package com.jay.auth.controller;
 
 import com.jay.auth.dto.request.LoginRequest;
+import com.jay.auth.dto.request.LogoutRequest;
+import com.jay.auth.dto.request.RefreshTokenRequest;
 import com.jay.auth.dto.request.SignupRequest;
 import com.jay.auth.dto.response.LoginResponse;
+import com.jay.auth.dto.response.RefreshTokenResponse;
 import com.jay.auth.dto.response.SignupResponse;
 import com.jay.auth.service.AuthService;
 import jakarta.validation.Valid;
@@ -34,4 +37,17 @@ public class AuthController {
         LoginResponse response = authService.login(request);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<RefreshTokenResponse> refreshToken(@Valid @RequestBody RefreshTokenRequest request) {
+        RefreshTokenResponse response = authService.refreshToken(request);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(@Valid @RequestBody LogoutRequest request) {
+        authService.logout(request);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
 }
+
